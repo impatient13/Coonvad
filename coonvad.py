@@ -601,6 +601,40 @@ def tray_image(logo, state):
     return base
 
 
+class IconBtn(tk.Canvas):
+    """Bouton rond sans bordure : le cercle de survol est une image lissée (alpha), il ne peut pas déborder."""
+
+    def __init__(self, master, icon_fn, command, bg, sc=1.0, size=34, isz=26):
+        px = max(1, int(round(size * sc)))
+        super().__init__(master, width=px, height=px, bg=bg, highlightthickness=0, bd=0, cursor="hand2")
+        ipx = max(1, int(round(isz * sc)))
+        off = (px - ipx) // 2
+        self._cmd, self._px, self._inside = command, px, False
+
+        def frame(hover):
+            im = Image.new("RGBA", (px, px), (0, 0, 0, 0))
+            if hover:
+                big = Image.new("RGBA", (px * 4, px * 4), (0, 0, 0, 0))
+                ImageDraw.Draw(big).ellipse([0, 0, px * 4 - 1, px * 4 - 1], fill=(255, 255, 255, 46))
+                im.alpha_composite(big.resize((px, px), Image.LANCZOS))
+            im.alpha_composite(icon_fn(ipx, (255, 255, 255, 255 if hover else 160)), (off, off))
+            return ImageTk.PhotoImage(im)
+
+        self._img_n, self._img_h = frame(False), frame(True)
+        self._item = self.create_image(0, 0, anchor="nw", image=self._img_n)
+        self.bind("<Enter>", lambda e: self._set(True))
+        self.bind("<Leave>", lambda e: self._set(False))
+        self.bind("<ButtonRelease-1>", self._release)
+
+    def _set(self, on):
+        self._inside = on
+        self.itemconfigure(self._item, image=self._img_h if on else self._img_n)
+
+    def _release(self, e):
+        if 0 <= e.x < self._px and 0 <= e.y < self._px:
+            self._cmd()
+
+
 class WorldMap:
 
     def __init__(self, path):
@@ -1106,9 +1140,12 @@ class App(ctk.CTk):
         band = ctk.CTkFrame(f, fg_color=GREEN, corner_radius=0, width=W, height=HEADER_H)
         band.place(x=0, y=0)
         self.header_logo(band, GREEN)
-        ctk.CTkButton(band, text="", image=self.ic_gear, width=34, height=34, corner_radius=17,
-                      fg_color="transparent", hover_color=GREEN_DARK,
-                      command=lambda: self.show("settings", back="login")).place(x=274, y=14)
+        try:
+            sc = self._get_window_scaling()
+        except Exception:
+            sc = 1.0
+        IconBtn(band, icon_gear, lambda: self.show("settings", back="login"), GREEN, sc).place(
+            x=int(274 * sc), y=int(14 * sc))
         body = ctk.CTkFrame(f, fg_color=BG, corner_radius=0, width=W, height=H - HEADER_H - 40)
         body.place(x=0, y=HEADER_H + 40)
         body.pack_propagate(False)
@@ -1351,14 +1388,14 @@ class App(ctk.CTk):
         self.hdr_logo.place(x=16, y=12)
         self.hdr_title = ctk.CTkLabel(self.hdr, text=APP_NAME.upper(), font=fnt(20), text_color=WHITE, fg_color=init)
         self.hdr_title.place(x=64, y=31, anchor="w")
-        self.btn_user = ctk.CTkButton(self.hdr, text="", image=self.ic_user, width=34, height=34, corner_radius=17,
-                                      fg_color="transparent", hover_color=GREEN_DARK,
-                                      command=lambda: self.show("account"))
-        self.btn_user.place(x=218, y=14)
-        self.btn_gear = ctk.CTkButton(self.hdr, text="", image=self.ic_gear, width=34, height=34, corner_radius=17,
-                                      fg_color="transparent", hover_color=GREEN_DARK,
-                                      command=lambda: self.show("settings", back="main"))
-        self.btn_gear.place(x=262, y=14)
+        try:
+            sc = self._get_window_scaling()
+        except Exception:
+            sc = 1.0
+        self.btn_user = IconBtn(self.hdr, icon_user, lambda: self.show("account"), init, sc)
+        self.btn_user.place(x=int(218 * sc), y=int(14 * sc))
+        self.btn_gear = IconBtn(self.hdr, icon_gear, lambda: self.show("settings", back="main"), init, sc)
+        self.btn_gear.place(x=int(262 * sc), y=int(14 * sc))
         self.hdr_dev = ctk.CTkLabel(self.hdr, text="", font=fnt(11, False), text_color=WHITE, fg_color=init)
         self.hdr_dev.place(x=16, y=64, anchor="w")
         self.hdr_time = ctk.CTkLabel(self.hdr, text="", font=fnt(11, False), text_color=WHITE, fg_color=init)
@@ -1381,6 +1418,12 @@ class App(ctk.CTk):
     def _rgb(c):
         return tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
 
+    def _hdr_btns(self, col):
+        """Garde le fond des boutons du header synchronisé avec la couleur animée."""
+        for b in (getattr(self, "btn_user", None), getattr(self, "btn_gear", None)):
+            if b is not None and b.winfo_exists():
+                b.configure(bg=col)
+
     def tween_header(self, target, steps=10):
         if self._hdr_target == target:
             return
@@ -1397,6 +1440,7 @@ class App(ctk.CTk):
             self._hdr_cur = col
             for w in (self.hdr, self.hdr_logo, self.hdr_title, self.hdr_dev, self.hdr_time):
                 w.configure(fg_color=col)
+            self._hdr_btns(col)
         for i in range(1, steps + 1):
             self.after(i * 22, lambda i=i: step(i))
 
@@ -1406,16 +1450,14 @@ class App(ctk.CTk):
         st = self.vpn["state"]
         green = st in ("connected", "connecting", "disconnecting")
         self.tween_header(GREEN if green else HDR_OFF)
-        dark = GREEN_DARK if green else RED_DARK
-        self.btn_user.configure(hover_color=dark)
-        self.btn_gear.configure(hover_color=dark)
+        self._hdr_btns(self._hdr_cur)
         exp = self.acct.get("expiry")
         right = "Temps restant : " + (fmt_time_left(exp) if exp else "—")
         self.hdr_time.configure(text=right)
         dev = self.acct.get("device") or ""
         label = "Nom de l'appareil : "
         f = tkfont.Font(family=FONT_REG, size=-11)
-        avail = (W - 32) - f.measure(right) - 6
+        avail = (W - 32) - f.measure(right) - 14
         if dev and f.measure(label + dev) > avail:
             while dev and f.measure(label + dev + "...") > avail:
                 dev = dev[:-1]
