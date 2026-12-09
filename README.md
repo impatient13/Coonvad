@@ -170,5 +170,3 @@ When reporting a bug, please include your Windows version, your Python version a
 This project is an unofficial restyle inspired by Mullvad VPN. All trademarks and original code rights belong to their respective owners. The software is provided "as is", without warranty of any kind.
 
 [Open Sans](https://fonts.google.com/specimen/Open+Sans) is distributed under the SIL Open Font License.
-
-> Add a `LICENSE` file at the root of the repository to define the license of the code (for example MIT).
