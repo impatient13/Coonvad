@@ -1,80 +1,90 @@
 <div align="center">
 
-<img src="coonvad_logo.jpg" alt="Coonvad VPN" width="120" />
+<img src="coonvad_logo.jpg" alt="Coonvad VPN logo" width="112" />
 
 # Coonvad VPN
 
-**Une interface légère et soignée pour le client Mullvad VPN.**
+A clean, lightweight desktop interface for the Mullvad VPN client.
 
-![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)
-![Plateforme](https://img.shields.io/badge/Windows-0078D6?logo=windows&logoColor=white)
-![UI](https://img.shields.io/badge/UI-CustomTkinter-D52B1E)
-![Statut](https://img.shields.io/badge/statut-en%20d%C3%A9veloppement-orange)
+<br />
 
-<img src="https://github.com/user-attachments/assets/4fbeb579-65f5-49c5-b029-f397b36a4a48" alt="Aperçu de Coonvad VPN" width="318" />
+[![Python](https://img.shields.io/badge/Python-3.8+-111111?style=flat-square&logo=python&logoColor=white&labelColor=3776AB)](https://www.python.org/downloads/)
+[![Platform](https://img.shields.io/badge/Windows-10%20|%2011-111111?style=flat-square&logo=windows11&logoColor=white&labelColor=0078D4)](#requirements)
+[![UI](https://img.shields.io/badge/UI-CustomTkinter-111111?style=flat-square&labelColor=D52B1E)](https://github.com/TomSchimansky/CustomTkinter)
+[![Status](https://img.shields.io/badge/Status-Active%20development-111111?style=flat-square&labelColor=2EA043)](#roadmap)
+[![PRs welcome](https://img.shields.io/badge/PRs-Welcome-111111?style=flat-square&labelColor=8957E5)](#contributing)
+
+<br />
+
+[**Get started**](#installation) &nbsp;·&nbsp; [**Features**](#features) &nbsp;·&nbsp; [**Troubleshooting**](#troubleshooting) &nbsp;·&nbsp; [**Contributing**](#contributing)
+
+<br />
+
+<img src="https://github.com/user-attachments/assets/4fbeb579-65f5-49c5-b029-f397b36a4a48" alt="Coonvad VPN screenshot" width="318" />
 
 </div>
 
----
+<br />
 
-## À propos
+## About
 
-**Coonvad VPN** est une interface graphique alternative, inspirée de Mullvad VPN, qui pilote le client officiel via sa ligne de commande (`mullvad.exe`). Elle ne réimplémente aucun protocole : le chiffrement, le routage et la protection de la vie privée restent assurés par Mullvad.
+**Coonvad VPN** is an alternative graphical interface for Mullvad VPN, built with Python and CustomTkinter. It drives the official Mullvad client through its command line (`mullvad.exe`) and does not reimplement any protocol: encryption, routing and privacy protection are still handled entirely by Mullvad.
 
 > [!NOTE]
-> Projet indépendant et non officiel. Il n'est ni affilié à Mullvad VPN AB ni approuvé par elle.
+> This is an independent, unofficial project. It is not affiliated with or endorsed by Mullvad VPN AB.
 
-## Fonctionnalités
+## Features
 
-- **Connexion en un clic**, avec une barre d'état qui change de couleur selon l'état du VPN
-- **Carte du monde** montrant la localisation du serveur
-- **Choix du pays et de la ville** de sortie
-- **Multihop** et **DAITA**
-- **Split tunneling** : choisir les applications qui contournent le VPN
-- **Gestion du compte** : numéro de compte, temps restant, appareils connectés, bons de recharge
-- **Icône dans la zone de notification** : le VPN reste actif en arrière-plan
-- **Lancement au démarrage de Windows** (optionnel)
-- **Accès à l'API** et page d'assistance intégrés
-- Interface 100 % en français, adaptée aux écrans à mise à l'échelle (DPI)
-
-## Prérequis
-
-| Élément | Détail |
+| | |
 | --- | --- |
-| Système | Windows 10 / 11 |
-| Python | 3.8 ou plus récent ([télécharger](https://www.python.org/downloads/)), avec l'option **Add Python to PATH** cochée |
-| Mullvad VPN | Client officiel installé ([télécharger](https://mullvad.net/fr/download/vpn)) |
-| Compte Mullvad | [Créer un compte](https://mullvad.net/fr/account/create) |
+| **One-click connection** | The header changes color to show the VPN state at a glance |
+| **World map** | Shows the location of the server you are connected to |
+| **Location picker** | Choose the exit country and city |
+| **Multihop & DAITA** | Configure both directly from the settings |
+| **Split tunneling** | Pick the apps that bypass the VPN |
+| **Account management** | Account number, time left, connected devices, voucher redemption |
+| **System tray** | Keeps the app running in the background |
+| **Start with Windows** | Optional, runs silently at login |
+| **HiDPI aware** | Scales correctly on high-resolution displays |
 
-Les dépendances Python sont `customtkinter`, `pillow` et `pystray`.
+## Requirements
+
+| Requirement | Details |
+| --- | --- |
+| OS | Windows 10 or 11 |
+| Python | 3.8 or newer, installed with **Add Python to PATH** checked ([download](https://www.python.org/downloads/)) |
+| Mullvad VPN | Official client installed ([download](https://mullvad.net/en/download/vpn)) |
+| Mullvad account | [Create one](https://mullvad.net/en/account/create) |
+
+Python dependencies: `customtkinter`, `pillow`, `pystray`.
 
 ## Installation
 
-### Méthode rapide
+### Quick install
 
-1. Télécharge ou clone le dépôt :
-   ```bash
-   git clone https://github.com/<ton-pseudo>/Coonvad.git
-   cd Coonvad
-   ```
-2. Double-clique sur **`install.bat`**. Il installe les dépendances et lance l'application.
+```bash
+git clone https://github.com/<your-username>/Coonvad.git
+cd Coonvad
+```
 
-### Méthode manuelle
+Then double-click **`install.bat`**. It installs the dependencies and launches the app.
+
+### Manual install
 
 ```bash
 pip install customtkinter pillow pystray
 python coonvad.py
 ```
 
-## Utilisation
+## Usage
 
-1. Lance `coonvad.py` (ou `install.bat`).
-2. Saisis ton numéro de compte Mullvad (16 chiffres) ou crée un nouveau compte depuis l'écran de connexion.
-3. Choisis un emplacement, puis clique sur **Connexion**.
+1. Launch `coonvad.py` (or `install.bat`).
+2. Enter your 16-digit Mullvad account number, or create a new account from the login screen.
+3. Pick a location and click **Connect**.
 
-Si le client Mullvad n'est pas trouvé automatiquement, l'application te propose de sélectionner `mullvad.exe` manuellement (en général `C:\Program Files\Mullvad VPN\resources\mullvad.exe`).
+If the Mullvad client is not detected automatically, the app asks you to select `mullvad.exe` manually. It is usually located at `C:\Program Files\Mullvad VPN\resources\mullvad.exe`.
 
-Pour lancer l'application directement en arrière-plan, utilise l'option `--background` :
+To start the app directly in the background:
 
 ```bash
 pythonw coonvad.py --background
@@ -82,75 +92,83 @@ pythonw coonvad.py --background
 
 ## Configuration
 
-Les préférences sont enregistrées dans `%APPDATA%\Coonvad\config.json`. Elles se règlent depuis **Paramètres › Paramètres d'interface utilisateur** :
+Settings are stored in `%APPDATA%\Coonvad\config.json` and can be changed from **Settings › User interface**.
 
 | Option | Description |
 | --- | --- |
-| Réduire dans la zone de notification | La fermeture de la fenêtre laisse l'application active en arrière-plan |
-| Page de connexion à chaque lancement | Déconnecte le compte à chaque démarrage |
-| Lancer au démarrage de Windows | Démarre l'application avec la session, en arrière-plan |
+| Minimize to system tray on close | Closing the window keeps the app running in the background |
+| Show login page at every launch | Logs the account out each time the app starts |
+| Launch at Windows startup | Starts the app with your session, in the background |
 
-## Structure du projet
+## Project structure
 
 ```text
 Coonvad/
-├── coonvad.py          # Application (interface + logique)
+├── coonvad.py          # Application (UI and logic)
 ├── coonvad_logo.jpg    # Logo
-├── world.geo.json      # Données de la carte du monde
-├── fonts/              # Police Open Sans (Regular, SemiBold, Bold)
-├── install.bat         # Installation des dépendances et lancement
+├── world.geo.json      # World map data
+├── fonts/              # Open Sans (Regular, SemiBold, Bold)
+├── install.bat         # Installs dependencies and launches the app
 └── README.md
 ```
 
-## Dépannage
+## Troubleshooting
 
 <details>
-<summary><b>« Python introuvable » au lancement de <code>install.bat</code></b></summary>
+<summary><b>"Python not found" when running <code>install.bat</code></b></summary>
+<br />
 
-Réinstalle Python en cochant **Add Python to PATH**, puis relance le script.
+Reinstall Python with **Add Python to PATH** checked, then run the script again.
+
 </details>
 
 <details>
-<summary><b>L'application demande de choisir <code>mullvad.exe</code></b></summary>
+<summary><b>The app asks me to select <code>mullvad.exe</code></b></summary>
+<br />
 
-Le client Mullvad n'est pas détecté. Vérifie qu'il est installé, ou indique son emplacement avec le bouton « Choisir mullvad.exe ».
+The Mullvad client was not detected. Make sure it is installed, or point the app to it with the **Choose mullvad.exe** button.
+
 </details>
 
 <details>
-<summary><b>Pas d'icône dans la zone de notification</b></summary>
+<summary><b>No tray icon</b></summary>
+<br />
 
-Installe `pystray` : `pip install pystray`.
+Install `pystray`: `pip install pystray`.
+
 </details>
 
 <details>
-<summary><b>« Votre compte a expiré »</b></summary>
+<summary><b>"Your account has expired"</b></summary>
+<br />
 
-Ajoute du temps depuis la page **Compte** de l'application ou sur le site de Mullvad.
+Add time from the **Account** page of the app or on the Mullvad website.
+
 </details>
 
-## Feuille de route
+## Roadmap
 
-- [ ] Version `.exe` autonome (PyInstaller)
-- [ ] Prise en charge de Linux et macOS
-- [ ] Thème sombre
-- [ ] Traductions supplémentaires
+- [ ] Standalone `.exe` build (PyInstaller)
+- [ ] Linux and macOS support
+- [ ] Dark theme
+- [ ] Additional languages
 
-## Contribuer
+## Contributing
 
-Les contributions sont les bienvenues.
+Contributions are welcome.
 
-1. Fork le dépôt
-2. Crée une branche : `git checkout -b feature/ma-fonctionnalite`
-3. Commit : `git commit -m "Ajoute ma fonctionnalité"`
-4. Push : `git push origin feature/ma-fonctionnalite`
-5. Ouvre une Pull Request
+1. Fork the repository
+2. Create a branch: `git checkout -b feature/my-feature`
+3. Commit your changes: `git commit -m "Add my feature"`
+4. Push the branch: `git push origin feature/my-feature`
+5. Open a pull request
 
-Pour un bug, ouvre une *issue* en précisant ta version de Windows, ta version de Python et les étapes pour le reproduire.
+When reporting a bug, please include your Windows version, your Python version and the steps to reproduce it.
 
-## Avertissement et licence
+## Disclaimer & license
 
-Ce projet est un habillage non officiel inspiré de Mullvad VPN. Les marques et les droits du code d'origine appartiennent à leurs propriétaires respectifs. Il est fourni « tel quel », sans garantie.
+This project is an unofficial restyle inspired by Mullvad VPN. All trademarks and original code rights belong to their respective owners. The software is provided "as is", without warranty of any kind.
 
-La police [Open Sans](https://fonts.google.com/specimen/Open+Sans) est distribuée sous licence SIL Open Font License.
+[Open Sans](https://fonts.google.com/specimen/Open+Sans) is distributed under the SIL Open Font License.
 
-> Ajoute un fichier `LICENSE` à la racine du dépôt pour préciser la licence du code (par exemple MIT).
+> Add a `LICENSE` file at the root of the repository to define the license of the code (for example MIT).
