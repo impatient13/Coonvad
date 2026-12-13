@@ -164,9 +164,3 @@ Contributions are welcome.
 5. Open a pull request
 
 When reporting a bug, please include your Windows version, your Python version and the steps to reproduce it.
-
-## Disclaimer & license
-
-This project is an unofficial restyle inspired by Mullvad VPN. All trademarks and original code rights belong to their respective owners. The software is provided "as is", without warranty of any kind.
-
-[Open Sans](https://fonts.google.com/specimen/Open+Sans) is distributed under the SIL Open Font License.
